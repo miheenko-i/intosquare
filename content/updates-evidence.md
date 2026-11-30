@@ -234,3 +234,12 @@ Development archive
 Development archive
 - https://github.com/omburo-dev/intosquare-app/commit/63de1ca
 - https://github.com/omburo-dev/intosquare-app/commit/1df7341
+
+## Added 2026-12-01 — Chrome 0.16.43–0.16.46 and Figma 0.16.46
+
+Plugin entries record prepared build archives, not confirmed store approvals. Dates use Europe/Moscow. The superseded Figma clipboard attempt is folded into the final native-copy-v2 entry. No section library is included.
+
+- Chrome 0.16.43 / 0.16.44: release archives dated 2026-11-26; source staging and archive contents checked.
+- Chrome 0.16.45: PR 78, e411edfe30bdad1a2b631f87aebc5b8a08a5c3c3.
+- Chrome / Figma 0.16.46 account connection: PR 79, 9b9645305368b63a13aa3c75390ebfd7b8ef3196.
+- Figma native-copy-v2: SHA-256 0fe558092fc18688a52db3a1d23309df820c081e52135428ee10437344ab1bb3; 71 automated tests passed. Actual OS clipboard acceptance remains unverified.

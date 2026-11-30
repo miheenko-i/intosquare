@@ -1,5 +1,61 @@
 [
   {
+    "id": "2026-12-01-figma-01646",
+    "date": "2026-12-01",
+    "title": "Large-section copying and clearer connections",
+    "platform": "Figma 0.16.46",
+    "status": "Build archive",
+    "changes": [
+      "Restored the native clipboard path for large sections instead of relying only on the Clipboard API.",
+      "Removed the duplicate Save as file link. Copy retries reuse the prepared design without exporting it again.",
+      "Fixed connection-code expiry timing and removed stale connection controls after failed attempts.",
+      "Added clearer messages for missing, incomplete, expired and used connection codes."
+    ],
+    "evidence": [
+      {
+        "archive": "IntoSquare-Figma-0.16.46-native-copy-v2.zip"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-01-chrome-01646",
+    "date": "2026-12-01",
+    "title": "A smoother Figma connection",
+    "platform": "Chrome 0.16.46",
+    "status": "Build archive",
+    "changes": [
+      "Added separate messages for incomplete, missing, expired and used connection codes.",
+      "Reopened connection links now show Already approved or Already connected for the same account.",
+      "Removed used connection codes from the panel URL so refreshing the tab does not retry a completed request.",
+      "Includes the unfinished-import recovery fixes from 0.16.45."
+    ],
+    "evidence": [
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "9b9645305368b63a13aa3c75390ebfd7b8ef3196"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-01-chrome-01645",
+    "date": "2026-12-01",
+    "title": "Recover unfinished imports",
+    "platform": "Chrome 0.16.45",
+    "status": "Build archive",
+    "changes": [
+      "Fixed imports getting stuck after an image fails to load following empty-section creation.",
+      "Improved recovery without deleting sections or backups. History can clear pending imports resolved by support.",
+      "Improved account form errors and license activation in the floating widget.",
+      "Updated the Styles tab label and replaced the Beta badge with β."
+    ],
+    "evidence": [
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "e411edfe30bdad1a2b631f87aebc5b8a08a5c3c3"
+      }
+    ]
+  },
+  {
     "id": "2026-11-30-1",
     "date": "2026-11-30",
     "title": "Help, now in one place",
@@ -13,6 +69,40 @@
       {
         "repository": "miheenko-i/intosquare",
         "commit": "43f8c0d"
+      }
+    ]
+  },
+  {
+    "id": "2026-11-26-chrome-01644",
+    "date": "2026-11-26",
+    "title": "Activate Pro from the widget",
+    "platform": "Chrome 0.16.44",
+    "status": "Build archive",
+    "changes": [
+      "Added license-key and promo-code activation to the floating widget account screen.",
+      "Improved account form validation and error feedback.",
+      "Renamed the full-interface Theme tab to Styles."
+    ],
+    "evidence": [
+      {
+        "archive": "IntoSquare-Chrome-0.16.44.zip"
+      }
+    ]
+  },
+  {
+    "id": "2026-11-26-chrome-01643",
+    "date": "2026-11-26",
+    "title": "A tidier sign-in screen",
+    "platform": "Chrome 0.16.43",
+    "status": "Build archive",
+    "changes": [
+      "Placed Sign in and Create account side by side in the floating widget.",
+      "Centered Forgot password? and Back below the sign-in actions.",
+      "Fixed registration routing from the widget."
+    ],
+    "evidence": [
+      {
+        "archive": "IntoSquare-Chrome-0.16.43.zip"
       }
     ]
   },
