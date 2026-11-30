@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { spawnSync } from "node:child_process";
 import os from "node:os";
+import { resourcePages } from "./resource-pages.mjs";
 
 const require = createRequire(import.meta.url);
 const ts = require("typescript");
@@ -141,7 +142,8 @@ require("src/main.tsx");})();`;
     html: (await fs.readFile(path.join(sourceRoot,`${slug}.html`),"utf8"))
       .replace("__TIKTOK_FONT__", "data:font/ttf;base64," + font.toString("base64"))
   })));
-  for (const page of legalPages) {
+  const contentPages = [...legalPages, ...await resourcePages(root, font)];
+  for (const page of contentPages) {
     await fs.mkdir(path.join(root,"dist",page.slug), {recursive:true});
     await fs.writeFile(path.join(root,"dist",page.slug,"index.html"), page.html);
   }
@@ -151,7 +153,7 @@ require("src/main.tsx");})();`;
     await fs.cp(path.join(root,"public"), pagesDirectory, {recursive:true});
     await fs.writeFile(path.join(pagesDirectory, "index.html"), html);
     await fs.writeFile(path.join(pagesDirectory, ".nojekyll"), "");
-    for (const page of legalPages) {
+    for (const page of contentPages) {
       await fs.mkdir(path.join(pagesDirectory, page.slug), {recursive:true});
       await fs.writeFile(path.join(pagesDirectory, page.slug,"index.html"), page.html);
     }

@@ -129,3 +129,5 @@ html{scroll-padding-top:calc(var(--header-height,88px) + 16px);scroll-padding-bo
 
 .site-footer{padding-inline:0}
 @media(max-width:900px){.site-footer{padding-inline:0}}
+
+@media(min-width:901px){.site-header nav .mobile-updates-link{display:none}}
