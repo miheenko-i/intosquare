@@ -131,3 +131,5 @@ html{scroll-padding-top:calc(var(--header-height,88px) + 16px);scroll-padding-bo
 @media(max-width:900px){.site-footer{padding-inline:0}}
 
 @media(min-width:901px){.site-header nav .mobile-updates-link{display:none}}
+.walkthrough-player{position:relative;background:#f7f7f5}.walkthrough-controls{position:absolute;right:18px;bottom:18px;display:flex;gap:8px}.walkthrough-controls button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border:1px solid #00000012;border-radius:999px;background:#fffffff2;color:#171717;font:inherit;font-size:13px;cursor:pointer}.walkthrough-controls button:hover{background:#fff}.walkthrough-controls button:focus-visible{outline:2px solid #171717;outline-offset:3px}.walkthrough-error{padding:20px;background:#fff;color:#171717}.walkthrough-error a{text-decoration:underline}@media(max-width:700px){.walkthrough-controls{right:10px;bottom:10px}.walkthrough-controls button{padding:8px 12px;font-size:12px}}
+.film .walkthrough-player video{height:auto;aspect-ratio:16/9}

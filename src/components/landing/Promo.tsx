@@ -1,6 +1,6 @@
 import { MoreFeatures } from "./MoreFeatures";
 import { PlatformLogo } from "./PlatformLogo";
-import { INTRO_VIDEO } from "@/config/video";
+import { WalkthroughVideo } from "./WalkthroughVideo";
 import { CopilotAnnouncement } from "./CopilotAnnouncement";
 import { SaleBar } from "./SaleBar";
 import { PluginLogo } from "./PluginLogo";
@@ -17,11 +17,7 @@ function SectionIntro({title,body}:{title:string;body?:string}) { return <div cl
 function SampleSite({editable=false,mobile=false}:{editable?:boolean;mobile?:boolean}) {
  return <div className={`sample-site ${editable?"editable":""} ${mobile?"mobile-sample":""}`}><div className="sample-nav"><b>forma®</b><span>Spaces for living <Arrow/></span></div><div className="sample-content"><div><span className="sample-kicker">LESS, BUT BETTER.</span><div className="sample-title" data-block="Text">Room to<br/>be yourself.</div><p>Considered spaces.<br/>Everyday possibilities.</p><span className="sample-button" data-block="Button">Explore our spaces <Arrow/></span></div><div className="sample-art" data-block="Image"><div className="arch"/><div className="pedestal"/><div className="orb"/><span>01 — A little room to imagine.</span></div></div><div className="sample-foot"><span>Thoughtfully designed.</span><span>Made for real life.</span><span>Always yours.</span></div></div>;
 }
-function IntroVideo() {
- return <figure className="film" aria-label="IntoSquare walkthrough">
- {INTRO_VIDEO.src ? <video controls playsInline preload="metadata" poster={INTRO_VIDEO.poster || undefined} aria-label="IntoSquare video walkthrough"><source src={INTRO_VIDEO.src} type="video/mp4"/><a href={INTRO_VIDEO.src}>Watch the walkthrough</a></video> : <div className="film-poster"><div className="film-label">FIGMA → SQUARESPACE</div><div className="film-preview"><div className="window-bar"><span>Your design, in Squarespace</span><span>Editable blocks</span></div><SampleSite editable/></div><div className="film-caption"><span>See how it works.</span><span className="film-status">Video coming soon</span></div></div>}
- </figure>;
-}
+function IntroVideo() { return <figure className="film" aria-label="IntoSquare walkthrough"><WalkthroughVideo/></figure>; }
 function EditDemo() {
  const [color,setColor]=useState("#d8dccd");
  return <div className="edit-demo" style={{"--sample-bg":color} as CSSProperties}><div className="demo-toolbar"><span><i/> Squarespace editor</span><span>Native blocks</span></div><SampleSite editable/><div className="edit-controls"><span>Try a new background</span><div role="group" aria-label="Preview background color">{["#d8dccd","#ead5bf","#d5deee"].map((c,i)=><button key={c} aria-label={["Sage","Sand","Blue"][i]} aria-pressed={color===c} onClick={()=>setColor(c)} style={{background:c}}/>)}</div></div></div>;
