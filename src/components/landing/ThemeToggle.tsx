@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export function ThemeToggle() {
-  const [dark, setDark] = useState(() => typeof document !== "undefined" && document.documentElement.dataset.theme === "dark");
+  const [dark, setDark] = useState(false);
+  useEffect(() => {setDark(document.documentElement.dataset.theme === "dark");}, []);
   const toggle = () => {
     const next = !dark;
     const applyTheme = () => {

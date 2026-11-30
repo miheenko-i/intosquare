@@ -9,12 +9,10 @@ import { SlidingSwitch } from "./SlidingSwitch";
 import { useEffect, useState, type CSSProperties } from "react";
 import { ButtonContent } from "./ButtonContent";
 import { WorkflowDemo } from "./WorkflowDemo";
-import { ThemeToggle } from "./ThemeToggle";
+import { SiteHeader, SiteFooter, Mark } from "./SiteChrome";
 import { useSmoothScroll } from "@/lib/useSmoothScroll";
 import { LAUNCH, PRODUCT_LINKS, PRO_PLANS, gumroadCheckoutUrl } from "@/config/launch";
 function Arrow() { return <span aria-hidden="true">↗</span>; }
-function Mark() { return <svg viewBox="0 0 36 44" aria-hidden="true"><path d="M18 1 35 10 18 20 1 11Z" fill="currentColor"/><path d="m1 11 17 9v12L1 22Z" fill="currentColor" opacity=".48"/><path d="m18 22 17 10-17 11L1 33Z" fill="currentColor"/></svg>; }
-function Brand() { return <a className="brand" href="#top" aria-label="IntoSquare home"><Mark/><span>IntoSquare</span></a>; }
 function SectionIntro({title,body}:{title:string;body?:string}) { return <div className="section-intro reveal"><h2>{title}</h2>{body && <p>{body}</p>}</div>; }
 function SampleSite({editable=false,mobile=false}:{editable?:boolean;mobile?:boolean}) {
  return <div className={`sample-site ${editable?"editable":""} ${mobile?"mobile-sample":""}`}><div className="sample-nav"><b>forma®</b><span>Spaces for living <Arrow/></span></div><div className="sample-content"><div><span className="sample-kicker">LESS, BUT BETTER.</span><div className="sample-title" data-block="Text">Room to<br/>be yourself.</div><p>Considered spaces.<br/>Everyday possibilities.</p><span className="sample-button" data-block="Button">Explore our spaces <Arrow/></span></div><div className="sample-art" data-block="Image"><div className="arch"/><div className="pedestal"/><div className="orb"/><span>01 — A little room to imagine.</span></div></div><div className="sample-foot"><span>Thoughtfully designed.</span><span>Made for real life.</span><span>Always yours.</span></div></div>;
@@ -81,33 +79,6 @@ function Pricing() {
 }
 export function Promo() {
  useSmoothScroll();
- const [menu,setMenu]=useState(false);
- const [compact,setCompact]=useState(false);
- useEffect(()=>{
-  const header=document.querySelector<HTMLElement>('.site-header');
-  const promo=document.querySelector<HTMLElement>('.sale-bar');
-  const measure=()=>{
-   document.documentElement.style.setProperty('--header-height', `${header?.getBoundingClientRect().height || 76}px`);
-   document.documentElement.style.setProperty('--promo-height', `${promo?.getBoundingClientRect().height || 0}px`);
-  };
-  measure();const observer=new ResizeObserver(measure);
-  if(header)observer.observe(header);if(promo)observer.observe(promo);
-  return ()=>observer.disconnect();
- },[]);
- useEffect(()=>{
-  if(!menu)return;
-  const dismiss=(event:PointerEvent)=>{if(!(event.target instanceof Element)||!event.target.closest('.site-header'))setMenu(false);};
-  const key=(event:KeyboardEvent)=>{if(event.key==='Escape'){setMenu(false);document.querySelector<HTMLButtonElement>('.menu-toggle')?.focus();}};
-  const resized=()=>{if(window.innerWidth>900)setMenu(false);};
-  document.addEventListener('pointerdown',dismiss);document.addEventListener('keydown',key);window.addEventListener('resize',resized);
-  return ()=>{document.removeEventListener('pointerdown',dismiss);document.removeEventListener('keydown',key);window.removeEventListener('resize',resized);};
- },[menu]);
-
- useEffect(()=>{
-  const update=()=>setCompact(previous=>window.scrollY>80?true:window.scrollY<24?false:previous);
-  update();window.addEventListener("scroll",update,{passive:true});
-  return ()=>window.removeEventListener("scroll",update);
- },[]);
  useEffect(()=>{
   const elements=document.querySelectorAll(".reveal");
   if (!window.IntersectionObserver) return;
@@ -121,9 +92,9 @@ export function Promo() {
   scenes.forEach(scene=>motionObserver.observe(scene));
   return ()=>{observer.disconnect();motionObserver.disconnect();reduced.removeEventListener("change",showForReduced);};
  },[]);
- return <><a className="skip-link" href="#main">Skip to content</a><SaleBar/><header className={`site-header${compact?" is-compact":""}`} id="top"><Brand/><button className="menu-toggle" aria-label={menu?"Close menu":"Open menu"} aria-expanded={menu} aria-controls="main-nav" onClick={()=>setMenu(!menu)}>{menu?"Close":"Menu"}</button><nav id="main-nav" className={menu?"open":""} aria-label="Main navigation" onClick={()=>setMenu(false)}><a href="#how-it-works">How it works</a><a href="#features">What moves</a><a href="#pricing">Pricing</a><a href="/support/">Support</a><a className="mobile-updates-link" href="/updates/">Updates</a><a href="#plugins">Install</a><a className="mobile-pro-link" href="#pricing">Get Pro <Arrow/></a></nav><div className="header-actions"><a className="account-link" href={PRODUCT_LINKS.account} aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></svg><span>Account</span></a><ThemeToggle/><a href="#pricing" className="button header-cta"><ButtonContent>Get Pro <Arrow/></ButtonContent></a></div></header>
+ return <><a className="skip-link" href="#main">Skip to content</a><SaleBar/><SiteHeader/>
  <main id="main" tabIndex={-1}><section className="hero page-width"><div className="hero-grid"><div className="hero-title"><h1 id="headline">Design in <span className="platform-name"><PlatformLogo kind="figma"/>Figma.</span><br/>Keep going in <span className="platform-name"><PlatformLogo kind="squarespace"/>Squarespace.</span></h1></div><div className="hero-aside"><p>Import your Figma layouts, styles and images into Squarespace in a few clicks.</p><PluginLinks/></div></div><IntroVideo/><div className="hero-proof"><span>Native Squarespace blocks</span><span>Site Styles transfer</span><span>No code to write</span></div></section>
  <section className="section page-width" id="how-it-works"><SectionIntro title="Design. Copy. Keep going."/><WorkflowDemo logo={<Mark/>}/></section>
  <section className="section features-section" id="features"><div className="page-width"><article className="feature-wide reveal"><div className="feature-copy"><h3>The handoff is<br/>just the beginning.</h3><p>Text stays text. Images stay images. Buttons keep their Primary, Secondary or Tertiary role. Supported Auto Layout groups become Stacks. Change the details right inside Squarespace.</p><div className="block-tags"><span>Text</span><span>Button</span><span>Image</span><span>Shape</span><span>Stack</span><span>Line</span></div></div><EditDemo/></article><div className="feature-pair"><article className="feature-card reveal"><div className="feature-copy"><h3>Big ideas.<br/>Smaller screens.</h3><p>Create a mobile arrangement from your desktop design, or bring your own mobile frame.</p></div><MobileDemo/></article><article className="feature-card reveal"><div className="feature-copy"><h3>Bring the look<br/>along, too.</h3><p>Move your typography and five-color palette into real Squarespace Site Styles.</p></div><StyleDemo/></article></div><MoreFeatures/><CopilotAnnouncement/></div></section>
- <div className="page-width"><Pricing/><section className="section faq reveal" id="faq"><div><h2>Glad you asked.</h2><p>Something else on your mind?<br/><a href="mailto:hello@intosquare.app">Say hello <Arrow/></a></p></div><div className="faq-list">{questions.map(([q,a])=><AnimatedDetails key={q} title={q} icon><p>{a}</p></AnimatedDetails>)}</div></section></div><div className="closing-panel"><div className="page-width"><InstallPlugins/></div></div></main><footer className="site-footer"><div className="page-width"><div className="footer-main"><Brand/><p>Less rebuilding. More creating.</p><a href="/updates/">Updates <Arrow/></a><a href="/support/">Get support <Arrow/></a><a href="https://www.instagram.com/intosquare.app/" target="_blank" rel="noopener noreferrer">Instagram <Arrow/></a></div><div className="footer-bottom"><span>© 2026 IntoSquare</span><span>Independently made. Not affiliated with Figma or Squarespace.</span><nav className="footer-legal" aria-label="Legal information"><a href="/terms/">Terms of Service</a><a href="/refunds/">Refund Policy</a><a href="/privacy/">Privacy Policy</a></nav><a href="#pricing">Get Pro <Arrow/></a></div></div></footer></>;
+ <div className="page-width"><Pricing/><section className="section faq reveal" id="faq"><div><h2>Glad you asked.</h2><p>Something else on your mind?<br/><a href="mailto:hello@intosquare.app">Say hello <Arrow/></a></p></div><div className="faq-list">{questions.map(([q,a])=><AnimatedDetails key={q} title={q} icon><p>{a}</p></AnimatedDetails>)}</div></section></div><div className="closing-panel"><div className="page-width"><InstallPlugins/></div></div></main><SiteFooter/></>;
 }

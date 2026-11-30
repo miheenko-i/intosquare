@@ -1,0 +1,611 @@
+[
+  {
+    "id": "2026-11-30-1",
+    "date": "2026-11-30",
+    "title": "Help, now in one place",
+    "platform": "Website",
+    "status": "Published",
+    "changes": [
+      "Added Support with guides for your first import, account connection, Pro activation, import troubleshooting, Smart and Site Styles.",
+      "Added an Updates page and links from the website navigation."
+    ],
+    "evidence": [
+      {
+        "repository": "miheenko-i/intosquare",
+        "commit": "43f8c0d"
+      }
+    ]
+  },
+  {
+    "id": "2026-11-26-2",
+    "date": "2026-11-26",
+    "title": "Sign up from the floating widget",
+    "platform": "Chrome 0.16.42",
+    "status": "Build archive",
+    "changes": [
+      "Added account registration directly inside the floating widget.",
+      "Improved password validation, email verification guidance and the resend verification link."
+    ],
+    "evidence": [
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "a4d29c4"
+      }
+    ]
+  },
+  {
+    "id": "2026-11-20-3",
+    "date": "2026-11-20",
+    "title": "A clearer experience on smaller screens",
+    "platform": "Website",
+    "status": "Published",
+    "changes": [
+      "Refined mobile navigation and touch targets.",
+      "Adjusted feature spacing and footer alignment."
+    ],
+    "evidence": [
+      {
+        "repository": "miheenko-i/intosquare",
+        "commit": "74218d2"
+      }
+    ]
+  },
+  {
+    "id": "2026-11-20-4",
+    "date": "2026-11-20",
+    "title": "Dark theme and account feedback",
+    "platform": "Chrome 0.16.41",
+    "status": "Build archive",
+    "changes": [
+      "Fixed Smart dark-theme styling in the full Chrome interface.",
+      "Improved theme mapping and feedback in the companion interface."
+    ],
+    "evidence": [
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "34b884c"
+      }
+    ]
+  },
+  {
+    "id": "2026-11-19-5",
+    "date": "2026-11-19",
+    "title": "Smart Beta and refreshed Pro plans",
+    "platform": "Website · Service",
+    "status": "Published",
+    "changes": [
+      "Introduced five free successful Smart generations per account; failed generations do not use the allowance.",
+      "Updated prepaid Pro pricing to $12 for one month, $55 for six months and $95 for twelve months.",
+      "Refreshed the website with interactive layout-transfer and theme-appearance demos, an editorial layout and improved dark-theme contrast."
+    ],
+    "evidence": [
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "fb5a4c1"
+      },
+      {
+        "repository": "miheenko-i/intosquare",
+        "commit": "0ae67d9"
+      }
+    ]
+  },
+  {
+    "id": "2026-11-19-6",
+    "date": "2026-11-19",
+    "title": "Images, Smart and a smoother import flow",
+    "platform": "Chrome & Figma 0.16.40",
+    "status": "Build archive",
+    "changes": [
+      "Prepared support for transferring actual images and creating editable layouts through Smart Beta in Chrome.",
+      "Improved floating-widget progress feedback, destination-section creation and Site Styles review.",
+      "Preserved Primary, Secondary and Tertiary button roles. Imports can continue when Custom CSS is unavailable, with unsupported changes reported.",
+      "Removed duplicate Figma copy-recovery actions after a successful copy."
+    ],
+    "evidence": [
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "3588209"
+      },
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "3e039de"
+      },
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "e0dcb9a"
+      }
+    ]
+  },
+  {
+    "id": "2026-11-18-7",
+    "date": "2026-11-18",
+    "title": "Better screenshot-based generation",
+    "platform": "Service",
+    "status": "Published",
+    "changes": [
+      "Improved the generation budget for screenshot previews.",
+      "Improved preservation of testimonial mosaic layouts and opt-in recognition of native components."
+    ],
+    "evidence": [
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "99ecd5e"
+      },
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "b486622"
+      }
+    ]
+  },
+  {
+    "id": "2026-11-16-8",
+    "date": "2026-11-16",
+    "title": "Figma designs in the generation workflow",
+    "platform": "Service",
+    "status": "Published",
+    "changes": [
+      "Added server support for adapting Figma design data into generated native sections.",
+      "Made generation quota errors more specific."
+    ],
+    "evidence": [
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "37eb30b"
+      },
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "5423bf5"
+      }
+    ]
+  },
+  {
+    "id": "2026-11-12-9",
+    "date": "2026-11-12",
+    "title": "Account-connected generation",
+    "platform": "Service",
+    "status": "Published",
+    "changes": [
+      "Connected the generation service to IntoSquare accounts.",
+      "Improved mobile layout fitting and classification of generation failures."
+    ],
+    "evidence": [
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "e01dc2b"
+      },
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "ff84583"
+      }
+    ]
+  },
+  {
+    "id": "2026-11-12-10",
+    "date": "2026-11-12",
+    "title": "An early look at Copilot",
+    "platform": "Website",
+    "status": "Published",
+    "changes": [
+      "Shared a preview of the upcoming Copilot direction and refined its feature explanation.",
+      "This was a preview announcement; the later Smart Beta update supersedes it."
+    ],
+    "evidence": [
+      {
+        "repository": "miheenko-i/intosquare",
+        "commit": "4868fb3"
+      },
+      {
+        "repository": "miheenko-i/intosquare",
+        "commit": "7015018"
+      }
+    ]
+  },
+  {
+    "id": "2026-11-04-11",
+    "date": "2026-11-04",
+    "title": "More of your theme, transferred",
+    "platform": "Chrome & Figma 0.16.39",
+    "status": "Submitted for review",
+    "changes": [
+      "Added support for button corners, outlines and padding, plus Line and Divider colors.",
+      "Expanded recognition of heading and paragraph names.",
+      "Simplified the plugin panels with shorter copy and optional details."
+    ],
+    "evidence": [
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "8d9a7b1"
+      }
+    ]
+  },
+  {
+    "id": "2026-10-26-12",
+    "date": "2026-10-26",
+    "title": "Prepaid Pro and simpler setup",
+    "platform": "Website · Service",
+    "status": "Published",
+    "changes": [
+      "Launched Gumroad prepaid Pro access with direct checkout links for one, six and twelve months.",
+      "Restored the five-import Free allowance after the temporary October 25 change.",
+      "Published plugin installation guidance and improved browser-based Figma account connection.",
+      "Enabled repeated imports of the same account-linked export."
+    ],
+    "evidence": [
+      {
+        "repository": "miheenko-i/intosquare",
+        "commit": "de59246"
+      },
+      {
+        "repository": "miheenko-i/intosquare",
+        "commit": "603f6d1"
+      },
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "5dc1775"
+      }
+    ]
+  },
+  {
+    "id": "2026-10-26-13",
+    "date": "2026-10-26",
+    "title": "Fewer steps between copy and import",
+    "platform": "Chrome & Figma",
+    "status": "Build archive",
+    "changes": [
+      "Added quick import in the Squarespace editor and a more compact floating panel.",
+      "Simplified paste previews, success feedback and native layer controls.",
+      "Preserved Figma colors and clarified page-width setup."
+    ],
+    "evidence": [
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "8fd5ad2"
+      },
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "cd08cec"
+      },
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "49a12c5"
+      }
+    ]
+  },
+  {
+    "id": "2026-10-25-14",
+    "date": "2026-10-25",
+    "title": "More reliable registration",
+    "platform": "Service · Website",
+    "status": "Published",
+    "changes": [
+      "Fixed first-party origin configuration and clarified email and password validation.",
+      "Temporarily increased Free to thirty successful imports. The five-import allowance was restored on October 26."
+    ],
+    "evidence": [
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "33fed3c"
+      },
+      {
+        "repository": "miheenko-i/intosquare",
+        "commit": "04e502f"
+      }
+    ]
+  },
+  {
+    "id": "2026-10-25-15",
+    "date": "2026-10-25",
+    "title": "Stable identity for unpacked Chrome installs",
+    "platform": "Chrome 0.16.29",
+    "status": "Build archive",
+    "changes": [
+      "Pinned the official extension identity for unpacked installations to avoid account-origin errors.",
+      "Retained the Page layers interaction fixes from the previous build."
+    ],
+    "evidence": [
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "f205773"
+      }
+    ]
+  },
+  {
+    "id": "2026-10-16-16",
+    "date": "2026-10-16",
+    "title": "Local history and recovery",
+    "platform": "Website · Service",
+    "status": "Published",
+    "changes": [
+      "Documented bounded retention of local import backups in the privacy policy.",
+      "Deployed server changes supporting persistent page-layer workflows and import recovery."
+    ],
+    "evidence": [
+      {
+        "repository": "miheenko-i/intosquare",
+        "commit": "f2730c7"
+      },
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "33ea052"
+      }
+    ]
+  },
+  {
+    "id": "2026-10-14-17",
+    "date": "2026-10-14",
+    "title": "Clearer errors and cleaner text layout",
+    "platform": "Chrome & Figma",
+    "status": "Build archive",
+    "changes": [
+      "Placed account errors beside the related forms and improved session-expiry recovery.",
+      "Reduced unnecessary grid rows in automatic mobile text layouts.",
+      "Joined individual Figma text line breaks while preserving paragraphs."
+    ],
+    "evidence": [
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "f27fd85"
+      },
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "43eae2c"
+      },
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "527f71e"
+      },
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "e538b15"
+      }
+    ]
+  },
+  {
+    "id": "2026-10-13-18",
+    "date": "2026-10-13",
+    "title": "More reliable Figma copying",
+    "platform": "Figma",
+    "status": "Build archive",
+    "changes": [
+      "Improved Figma Desktop clipboard handling and recovery.",
+      "Checked copied content before reporting success and reduced handoff overhead."
+    ],
+    "evidence": [
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "b0c3f95"
+      },
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "7c2d07c"
+      },
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "642f33e"
+      }
+    ]
+  },
+  {
+    "id": "2026-10-11-19",
+    "date": "2026-10-11",
+    "title": "Simpler account controls",
+    "platform": "Service",
+    "status": "Published",
+    "changes": [
+      "Aligned login actions and tightened account-control spacing."
+    ],
+    "evidence": [
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "f41ad1d"
+      }
+    ]
+  },
+  {
+    "id": "2026-10-10-20",
+    "date": "2026-10-10",
+    "title": "Billing information and policies",
+    "platform": "Website · Service",
+    "status": "Published",
+    "changes": [
+      "Published billing and pricing information alongside Terms and Refund Policy pages.",
+      "These early billing arrangements were subsequently replaced by Gumroad prepaid Pro."
+    ],
+    "evidence": [
+      {
+        "repository": "miheenko-i/intosquare",
+        "commit": "f312be3"
+      },
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "b602565"
+      }
+    ]
+  },
+  {
+    "id": "2026-10-10-21",
+    "date": "2026-10-10",
+    "title": "Layouts that fit Fluid Engine",
+    "platform": "Chrome & Figma",
+    "status": "Build archive",
+    "changes": [
+      "Improved fitting of imported blocks to the Fluid Engine grid.",
+      "Added automatic mobile adaptation and warnings for tight grids."
+    ],
+    "evidence": [
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "a79014f"
+      },
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "d458135"
+      }
+    ]
+  },
+  {
+    "id": "2026-10-09-22",
+    "date": "2026-10-09",
+    "title": "Account connection and recovery",
+    "platform": "Service",
+    "status": "Published",
+    "changes": [
+      "Improved account linking, verification-email recovery and hosted password-reset submissions."
+    ],
+    "evidence": [
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "4e41479"
+      },
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "81c1ac6"
+      }
+    ]
+  },
+  {
+    "id": "2026-10-09-23",
+    "date": "2026-10-09",
+    "title": "Auto Layout and named styles",
+    "platform": "Chrome & Figma",
+    "status": "Build archive",
+    "changes": [
+      "Added an Auto Layout transfer switch.",
+      "Improved named font-style import and preservation of side strokes as grouped shapes.",
+      "Refined account controls and links to the companion plugin."
+    ],
+    "evidence": [
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "5cdd430"
+      },
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "c8032e1"
+      },
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "0bde72b"
+      }
+    ]
+  },
+  {
+    "id": "2026-10-05-24",
+    "date": "2026-10-05",
+    "title": "Privacy and product information",
+    "platform": "Website",
+    "status": "Published",
+    "changes": [
+      "Published the IntoSquare privacy policy and public product links."
+    ],
+    "evidence": [
+      {
+        "repository": "miheenko-i/intosquare",
+        "commit": "7186678"
+      }
+    ]
+  },
+  {
+    "id": "2026-09-25-25",
+    "date": "2026-09-25",
+    "title": "Early import reports and trial limits",
+    "platform": "Chrome & Figma",
+    "status": "Development archive",
+    "changes": [
+      "Simplified plugin reports and prepared site-based trial limits."
+    ],
+    "evidence": [
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "1b92434"
+      }
+    ]
+  },
+  {
+    "id": "2026-09-24-design-checks",
+    "date": "2026-09-24",
+    "title": "Design checks before you copy",
+    "platform": "Figma & Chrome",
+    "status": "Development archive",
+    "changes": [
+      "Added design and style check reports with targeted repair guidance.",
+      "Made plugin interfaces English-only and added a Figma theme toggle and Instructions navigation."
+    ],
+    "evidence": [
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "26e0130"
+      },
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "ef4e63b"
+      },
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "cfc7233"
+      }
+    ]
+  },
+  {
+    "id": "2026-09-22-26",
+    "date": "2026-09-22",
+    "title": "Dark theme and interactive previews",
+    "platform": "Website",
+    "status": "Published",
+    "changes": [
+      "Added a persistent dark theme, animated workflow previews and smoother disclosures.",
+      "Refined button interactions, typography, spacing and the compact header."
+    ],
+    "evidence": [
+      {
+        "repository": "miheenko-i/intosquare",
+        "commit": "1a74c0f"
+      },
+      {
+        "repository": "miheenko-i/intosquare",
+        "commit": "1d29ae6"
+      }
+    ]
+  },
+  {
+    "id": "2026-09-22-plugin-panels",
+    "date": "2026-09-22",
+    "title": "A shared design for both plugins",
+    "platform": "Figma & Chrome",
+    "status": "Development archive",
+    "changes": [
+      "Unified the compact plugin interface and Chrome typography.",
+      "Simplified the Figma import entry, Site Styles controls and supporting copy."
+    ],
+    "evidence": [
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "63de1ca"
+      },
+      {
+        "repository": "omburo-dev/intosquare-app",
+        "commit": "1df7341"
+      }
+    ]
+  },
+  {
+    "id": "2026-09-18-27",
+    "date": "2026-09-18",
+    "title": "The first IntoSquare website",
+    "platform": "Website",
+    "status": "Published",
+    "changes": [
+      "Published the responsive pre-launch website on intosquare.app."
+    ],
+    "evidence": [
+      {
+        "repository": "miheenko-i/intosquare",
+        "commit": "226efa2"
+      },
+      {
+        "repository": "miheenko-i/intosquare",
+        "commit": "9d3bec9"
+      }
+    ]
+  }
+]

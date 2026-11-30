@@ -92,6 +92,7 @@ require("src/main.tsx");})();`;
   let html = htmlTemplate.replace("<!-- APP_STYLES -->",()=>`<style>${css.replaceAll("</style", "<\\/style")}</style>`).replace("<!-- APP_SCRIPTS -->",()=>`<script>${(runtime+"\n"+lenisRuntime+"\n"+application).replaceAll("</script", "<\\/script")}</script>`);
   let markup;
   let renderer;
+  let siteChrome;
   try {
     const React = require("react");
     const { renderToString } = require("react-dom/server");
@@ -105,9 +106,10 @@ require("src/main.tsx");})();`;
         const module={exports:{}};cache[id]=module;
         definitions[id](require,module,module.exports);return module.exports;
       }
-      return require("src/App.tsx").default;
+      return {App:require("src/App.tsx").default,...require("src/components/landing/SiteChrome.tsx")};
     `);
-    const App = moduleLoader(require);
+    const {App,SiteHeader,SiteFooter} = moduleLoader(require);
+    siteChrome = {header:renderToString(React.createElement(SiteHeader)),footer:renderToString(React.createElement(SiteFooter)),css,script:runtime+"\n"+application.replace('require("src/main.tsx");','globalThis.ReactDOM.hydrateRoot(document.getElementById("site-header-root"),jsx(require("src/components/landing/SiteChrome.tsx").SiteHeader,{}));')};
     markup = renderToString(React.createElement(React.StrictMode, null, React.createElement(App)));
     renderer = "react-dom/server";
   } catch (error) {
@@ -142,7 +144,7 @@ require("src/main.tsx");})();`;
     html: (await fs.readFile(path.join(sourceRoot,`${slug}.html`),"utf8"))
       .replace("__TIKTOK_FONT__", "data:font/ttf;base64," + font.toString("base64"))
   })));
-  const contentPages = [...legalPages, ...await resourcePages(root, font)];
+  const contentPages = [...legalPages, ...await resourcePages(root, font, siteChrome)];
   for (const page of contentPages) {
     await fs.mkdir(path.join(root,"dist",page.slug), {recursive:true});
     await fs.writeFile(path.join(root,"dist",page.slug,"index.html"), page.html);

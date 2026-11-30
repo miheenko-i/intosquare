@@ -59,3 +59,7 @@ Install one time-driven trigger for `retryPendingNotifications`, main deployment
 - `tests/waitlist.test.ts`: frontend transport and failure handling.
 
 The form uses a CORS-readable simple POST, never `no-cors` or simulated success. It times out after 20 seconds and preserves the entered address on errors. The unconfigured build disables signup.
+
+## Updates and shared site navigation
+
+Edit `content/updates.json` for the public timeline; provenance is recorded in `content/updates-evidence.md`. Archive dates must not be presented as store approval dates. `SiteChrome.tsx` owns the header and footer for the homepage and resource pages. The static build server-renders those same components and hydrates the shared header on resource pages. Styles come from the same site stylesheet; `resources.css` handles only resource content. Run `npm run build:pages` and `npm run typecheck` before publishing.
