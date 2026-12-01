@@ -155,3 +155,10 @@ html{scroll-padding-top:calc(var(--header-height,88px) + 16px);scroll-padding-bo
 .walkthrough-loading span{width:44px;height:44px;border:3px solid #0002;border-top-color:#171717;border-radius:50%;background:#ffffff40;animation:walkthrough-spin .8s linear infinite}
 @keyframes walkthrough-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.walkthrough-loading span{animation:none}}
+
+@media(min-width:701px){
+ .walkthrough-controls{padding-right:10px}
+ .walkthrough-controls button{min-height:32px;height:32px;padding:6px 9px}
+ .walkthrough-controls button svg{width:16px;height:16px}
+ .walkthrough-volume{width:56px;height:32px}
+}
