@@ -529,6 +529,10 @@ html{scroll-padding-top:calc(var(--header-height,88px) + 16px);scroll-padding-bo
 
 .walkthrough-controls.is-muted{padding-right:0}
 .walkthrough-volume[hidden]{display:none}
+
+.walkthrough-controls{flex-direction:row-reverse;padding-right:0;padding-left:10px}
+.walkthrough-controls.is-muted{padding-left:0}
+@media(max-width:700px){.walkthrough-controls{left:auto;right:10px;padding:0}}
 </style>
 </head>
 <body>
