@@ -162,3 +162,6 @@ html{scroll-padding-top:calc(var(--header-height,88px) + 16px);scroll-padding-bo
  .walkthrough-controls button svg{width:16px;height:16px}
  .walkthrough-volume{width:56px;height:32px}
 }
+
+.walkthrough-controls.is-muted{padding-right:0}
+.walkthrough-volume[hidden]{display:none}

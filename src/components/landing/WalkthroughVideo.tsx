@@ -47,12 +47,12 @@ export function WalkthroughVideo() {
   <button type="button" className="walkthrough-playback" onClick={togglePlayback} aria-label={playing ? "Pause video" : "Play video"}>{!playing && !loading && <span aria-hidden="true">▶</span>}</button>
   {loading && !failed && <div className="walkthrough-loading" role="status" aria-label="Loading video"><span aria-hidden="true"/></div>}
   {!failed && <div className="walkthrough-timeline"><span>{formatTime(time)}</span><input type="range" min="0" max={duration || 1} step="0.1" value={time} disabled={!duration} aria-label="Video position" aria-valuetext={`${formatTime(time)} of ${formatTime(duration)}`} onChange={event => { const next = Number(event.target.value); if (video.current) video.current.currentTime = next; setTime(next); }}/><span>{formatTime(duration)}</span></div>}
-  {failed ? <p className="walkthrough-error">Video could not load. <a href={INTRO_VIDEO.src}>Open video</a></p> : <div className="walkthrough-controls">
+  {failed ? <p className="walkthrough-error">Video could not load. <a href={INTRO_VIDEO.src}>Open video</a></p> : <div className={`walkthrough-controls${muted ? " is-muted" : ""}`}>
    <button type="button" onClick={toggleSound} aria-label={muted ? "Turn sound on" : "Turn sound off"} aria-pressed={!muted}>
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/>{muted ? <path d="m16 9 6 6m0-6-6 6"/> : <><path d="M15 8a6 6 0 0 1 0 8"/><path d="M18 5a10 10 0 0 1 0 14"/></>}</svg>
 
    </button>
-   <input className="walkthrough-volume" type="range" min="0" max="100" step="1" value={muted ? 0 : Math.round(volume * 100)} onChange={event => changeVolume(Number(event.target.value) / 100)} aria-label="Video volume" aria-valuetext={`${muted ? 0 : Math.round(volume * 100)}%`}/>
+   <input hidden={muted} className="walkthrough-volume" type="range" min="0" max="100" step="1" value={muted ? 0 : Math.round(volume * 100)} onChange={event => changeVolume(Number(event.target.value) / 100)} aria-label="Video volume" aria-valuetext={`${muted ? 0 : Math.round(volume * 100)}%`}/>
   </div>}
  </div>;
 }
